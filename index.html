@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>계산기</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <main>
+    <header>
+      <h1>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="2" width="16" height="20" rx="4" />
+          <path d="M8 7h8M8 12h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1m3.9 0h.1" />
+        </svg>
+        코드 만져본 계산기
+      </h1>
+      <button id="history" aria-label="계산 기록" title="계산 기록" aria-expanded="false" aria-controls="records">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 5v5h5M3.5 10a9 9 0 1 1 1.2 7M12 7v5l3 2" />
+        </svg>
+      </button>
+    </header>
+    <section id="records" hidden>
+      <h2>계산 기록</h2>
+      <ol></ol>
+    </section>
+    <div id="calculator">
+      <div class="screen">
+        <div id="expression"></div>
+        <output aria-label="계산 결과">0</output>
+      </div>
+      <div class="keys">
+        <button data-key="AC" class="utility" aria-label="전체 지우기">AC</button>
+        <button data-key="±" class="utility" aria-label="부호 바꾸기">±</button>
+        <button data-key="Backspace" class="utility" aria-label="한 자리 지우기">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 5h11q2 0 2 2v10q0 2-2 2H9l-7-7zM12 10l4 4m0-4-4 4" />
+          </svg>
+        </button>
+        <button data-key="÷" class="op" aria-label="나누기">÷</button>
+        <button>7</button><button>8</button><button>9</button>
+        <button data-key="×" class="op" aria-label="곱하기">×</button>
+        <button>4</button><button>5</button><button>6</button>
+        <button data-key="−" class="op" aria-label="빼기">−</button>
+        <button>1</button><button>2</button><button>3</button>
+        <button data-key="+" class="op" aria-label="더하기">+</button>
+        <button>0</button>
+        <button class="utility">%</button>
+        <button aria-label="소수점">.</button>
+        <button class="equals" aria-label="결과 보기">=</button>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>

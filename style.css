@@ -1,0 +1,83 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: radial-gradient(ellipse at 50% 30%, #17242c, #0b1017 70%);
+  color: #f5f8fc;
+  font-family: system-ui, sans-serif;
+  color-scheme: dark;
+}
+main {
+  width: min(100%, 384px);
+  min-width: 0;
+  padding: clamp(16px, 5vw, 24px);
+  background: #171e28;
+  border: 1px solid #303945;
+  border-radius: 32px;
+  box-shadow: 0 24px 64px #0006;
+}
+header, h1 { display: flex; align-items: center; }
+header { justify-content: space-between; }
+h1, h2 { margin: 0; font-size: 17px; gap: 8px; }
+svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+h1 svg, #history[aria-expanded="true"], li strong { color: #61e4c3; }
+button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 18px;
+  color: inherit;
+  background: #28313e;
+  font: 500 24px system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: filter .12s, transform .12s;
+}
+button:hover { filter: brightness(1.22); }
+button:active { transform: scale(.94); }
+button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+#history { width: 40px; height: 40px; color: #bcc9d8; border-radius: 50%; }
+.screen {
+  margin: 28px 0 20px;
+  text-align: right;
+  border-bottom: 1px solid #303945;
+  padding: 0 4px 18px;
+}
+#expression { min-height: 24px; color: #aebccc; overflow-wrap: anywhere; }
+output {
+  display: block;
+  height: 80px;
+  line-height: 80px;
+  font-size: 60px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: clamp(50px, 9svh, 68px);
+  gap: 10px;
+}
+.utility { background: #364251; font-size: 22px; }
+.utility:first-child { font-size: 18px; font-weight: 650; }
+.op { background: #203f41; color: #72efd1; font-size: 30px; }
+.zero { grid-column: span 2; }
+.equals { background: #60a5fa; color: #102725; font-size: 30px; }
+#records { margin-top: 24px; height: min(450px, 62svh); overflow: auto; }
+ol { list-style: none; padding: 0; color: #aebccc; }
+ol:empty::before { content: "아직 계산 기록이 없습니다."; }
+li { padding: 12px 0; text-align: right; border-bottom: 1px solid #303945; overflow-wrap: anywhere; }
+li strong { display: block; font-size: 23px; }
